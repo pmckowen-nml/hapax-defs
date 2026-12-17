@@ -1,0 +1,10 @@
+__pycache__/
+*.egg-info/
+.ci-venv/
+.venv/
+.pytest_cache/
+.ruff_cache/
+data/squarp/
+.DS_Store
+dist/
+build/

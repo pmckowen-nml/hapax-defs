@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hapax-defs"
+version = "0.1.0"
+description = "Squarp Hapax instrument definitions: parse, validate, generate; REST + MCP + CLI."
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.110,<1.0",
+  "uvicorn>=0.29,<1.0",
+  "prometheus-client>=0.20,<1.0",
+  "mcp>=1.9,<2.0",
+  "paho-mqtt>=2.1,<3.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "httpx>=0.27", "ruff>=0.4"]
+
+[project.scripts]
+hapax-defs = "hapax_defs.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*" = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["hapax_defs"]
